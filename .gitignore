@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Production build outputs
+dist/
+webviews/
+*.js
+*.d.ts
+
+# Environment variables
+.env
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db

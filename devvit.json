@@ -1,0 +1,72 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "modcopilotai",
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.js"
+  },
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "entry": "index.html",
+        "height": "tall",
+        "inline": true
+      }
+    }
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Open ModQueue Copilot",
+        "description": "Open the moderation dashboard and generate a summary for this item.",
+        "forUserType": "moderator",
+        "location": "comment",
+        "endpoint": "/internal/menu/open-copilot"
+      },
+      {
+        "label": "Open ModQueue Copilot",
+        "description": "Open the moderation dashboard and generate a summary for this post.",
+        "forUserType": "moderator",
+        "location": "post",
+        "endpoint": "/internal/menu/open-copilot"
+      },
+      {
+        "label": "Mop comments",
+        "description": "Remove or lock this thread and its replies.",
+        "forUserType": "moderator",
+        "location": "comment",
+        "endpoint": "/internal/menu/mop-comments"
+      },
+      {
+        "label": "Mop post comments",
+        "description": "Remove or lock all comments in this post.",
+        "forUserType": "moderator",
+        "location": "post",
+        "endpoint": "/internal/menu/mop-post"
+      },
+      {
+        "label": "Create ModQueue Dashboard",
+        "description": "Submit a new ModQueue Copilot interactive dashboard post to this subreddit.",
+        "forUserType": "moderator",
+        "location": "subreddit",
+        "endpoint": "/internal/menu/create-dashboard-post"
+      }
+    ]
+  },
+  "forms": {
+    "copilotForm": "/internal/form/copilot-submit",
+    "mopComment": "/internal/form/mop-comment-submit",
+    "mopPost": "/internal/form/mop-post-submit"
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install"
+  },
+  "permissions": {
+    "reddit": true,
+    "redis": true
+  },
+  "dev": {
+    "subreddit": "modcopilotai_dev"
+  }
+}
